@@ -170,6 +170,42 @@ public:
 
         return current->data;
     }
+    T removeAt(int index)
+    {
+        if (index < 0 || index >= size)
+        {
+            throw out_of_range("Index out of range");
+        }
+
+        Node *current = head;
+        Node *previous = nullptr;
+
+        for (int i = 0; i < index; i++)
+        {
+            previous = current;
+            current = current->next;
+        }
+
+        if (previous == nullptr)
+        {
+            head = current->next;
+        }
+        else
+        {
+            previous->next = current->next;
+        }
+
+        if (current == tail)
+        {
+            tail = previous;
+        }
+
+        T value = current->data;
+        delete current;
+        size--;
+
+        return value;
+    }
     ~LinkedList()
     {
         clear();
