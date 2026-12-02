@@ -1,3 +1,5 @@
+#pragma once
+
 #include <iostream>
 #include <stdexcept>
 using namespace std;
@@ -120,12 +122,12 @@ public:
         return value;
     }
 
-    bool isEmpty()
+    bool isEmpty() const
     {
         return size == 0;
     }
 
-    int getSize()
+    int getSize() const
     {
         return size;
     }
@@ -143,14 +145,30 @@ public:
         size = 0;
     }
 
-    T getFirst()
+    T getFirst() const
     {
         if (isEmpty())
         {
-            throw out_of_range("Cannot remove from an empty list");
+            throw out_of_range("List is empty");
         }
         else
             return head->data;
+    }
+    T getAt(int index) const
+    {
+        if (index < 0 || index >= size)
+        {
+            throw std::out_of_range("Index out of range");
+        }
+
+        Node *current = head;
+
+        for (int i = 0; i < index; i++)
+        {
+            current = current->next;
+        }
+
+        return current->data;
     }
     ~LinkedList()
     {
