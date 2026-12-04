@@ -50,6 +50,12 @@ void CommandInterface::processCommand(const string &command)
         {
             Queue<string> installPlan = manager.installQueue(packageName);
 
+            if (manager.isDirectlyInstalled(packageName))
+            {
+                cout << "Package is already directly installed.\n";
+                return;
+            }
+
             if (installPlan.isEmpty())
             {
                 cout << "No new packages need to be installed.\n";

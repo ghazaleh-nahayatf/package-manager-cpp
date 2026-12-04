@@ -33,11 +33,17 @@ void PackageManager::confirmInstall(
 
     if (rootExisting != nullptr)
     {
-        if (!rootExisting->isDirectlyInstalled())
-            rootExisting->markAsDirect();
+        if (rootExisting->isDirectlyInstalled())
+            return;
 
+        rootExisting->markAsDirect();
+
+        history.addCommand("install " + rootPackageName);
         return;
     }
+
+    bool installationDone = false;
+
     while (!tempQueue.isEmpty())
     {
         string packageName = tempQueue.dequeue();
@@ -51,13 +57,16 @@ void PackageManager::confirmInstall(
         else
             directlyInstalled = false;
 
-        InstalledPackage *newPackage =
-            new InstalledPackage(packageName, directlyInstalled);
+        InstalledPackage *newPackage = new InstalledPackage(packageName, directlyInstalled);
 
         installedStore.addPackage(newPackage);
-        history.addCommand("install " + rootPackageName);
+        installationDone = true;
     }
+
+    if (installationDone)
+        history.addCommand("install " + rootPackageName);
 }
+
 Stack<string> PackageManager::getHistory()
 {
     return history.getCommands();
@@ -70,6 +79,7 @@ Queue<string> PackageManager::removeQueue(const string &packageName)
         registry,
         installedStore);
 }
+
 void PackageManager::confirmRemove(
     const Queue<string> &removeQueue,
     const string &rootPackageName)
@@ -94,4 +104,11 @@ int PackageManager::getInstalledPackageCount() const
 InstalledPackage *PackageManager::getInstalledPackageAt(int index) const
 {
     return installedStore.getPackageAt(index);
+}
+
+bool PackageManager::isDirectlyInstalled(const std::string &packageName) const
+{
+    InstalledPackage *package = installedStore.findPackage(packageName);
+
+    return package != nullptr && package->isDirectlyInstalled();
 }

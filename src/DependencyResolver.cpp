@@ -12,12 +12,14 @@ VisitInfo *DependencyResolver::findVisitInfo(const string &packageName)
 
     return nullptr;
 }
+
 Queue<string> DependencyResolver::getInstallOrder(
     const string &packageName,
     PackageRegistry &registry,
     InstalledStore &installedStore)
 {
     visitList.clear();
+    dfsPath.clear();
 
     for (int i = 0; i < registry.getPackageCount(); i++)
     {
@@ -51,16 +53,44 @@ void DependencyResolver::dfs(
         throw PackageNotFoundException(packageName);
 
     if (info->visiting)
-        throw PackageDependencyCycleException(
-            "This package can not install because it has dependency cycle");
+    {
+        string cyclePath;
+        bool startAdding = false;
 
+        for (int i = 0; i < dfsPath.getSize(); i++)
+        {
+            string name = dfsPath.getAt(i);
+
+            if (name == packageName)
+                startAdding = true;
+
+            if (startAdding)
+            {
+                if (!cyclePath.empty())
+                    cyclePath += " -> ";
+
+                cyclePath += name;
+            }
+        }
+
+        cyclePath += " -> " + packageName;
+
+        throw PackageDependencyCycleException(cyclePath);
+    }
     if (info->visited)
         return;
+
     if (installedStore.containsPackage(packageName))
         return;
+
+    dfsPath.addLast(packageName);
     info->visiting = true;
 
     PackageDefinition *package = registry.findPackage(packageName);
+
+    if (package == nullptr)
+        throw PackageNotFoundException(installedPackage->getName());
+
     for (int i = 0; i < package->getDependencyCount(); i++)
     {
         string dependency = package->getDependency(i);
@@ -71,6 +101,7 @@ void DependencyResolver::dfs(
     info->visiting = false;
 
     installQueue.enqueue(packageName);
+    dfsPath.removeLast();
 }
 
 bool DependencyResolver::isRequiredByOthers(
@@ -98,6 +129,9 @@ bool DependencyResolver::isRequiredByOthers(
             continue;
 
         PackageDefinition *package = registry.findPackage(installedPackage->getName());
+
+        if (package == nullptr)
+            throw PackageNotFoundException(installedPackage->getName());
 
         for (int j = 0; j < package->getDependencyCount(); j++)
         {

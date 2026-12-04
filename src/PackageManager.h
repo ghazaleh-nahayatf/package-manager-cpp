@@ -6,6 +6,8 @@
 #include "InstalledStore.h"
 #include "DependencyResolver.h"
 #include "CommandHistory.h"
+#include "InstalledPackage.h"
+#include "Stack.h"
 #include "Queue.h"
 
 using namespace std;
@@ -40,6 +42,8 @@ public:
     void confirmRemove(
         const Queue<string> &removeQueue,
         const string &rootPackageName);
+
+    bool isDirectlyInstalled(const std::string &packageName) const;
 
     Stack<string> getHistory();
 };

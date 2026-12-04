@@ -20,6 +20,7 @@ class DependencyResolver
 {
 private:
     LinkedList<VisitInfo> visitList;
+    LinkedList<string> dfsPath;
 
     void dfs(
         const string &packageName,
