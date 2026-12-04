@@ -32,6 +32,40 @@ public:
         size = 0;
     }
 
+    LinkedList(const LinkendList &other)
+    {
+        head = nullptr;
+        tail = nullptr;
+        size = 0;
+        Node *current = other.head;
+
+        while (current != nullptr)
+        {
+            addLast(current->data);
+            current = current->next;
+        }
+    }
+
+    LinkedList &operator=(const LinkedList &other)
+    {
+        if (this == &other)
+        {
+            return *this;
+        }
+
+        clear();
+
+        Node *current = other.head;
+
+        while (current != nullptr)
+        {
+            addLast(current->data);
+            current = current->next;
+        }
+
+        return *this;
+    }
+
     void addFirst(const T &value)
     {
         Node *newNode = new Node(value);
@@ -154,12 +188,26 @@ public:
         else
             return head->data;
     }
-    T getAt(int index) const
+    T &getAt(int index)
     {
         if (index < 0 || index >= size)
         {
             throw std::out_of_range("Index out of range");
         }
+
+        Node *current = head;
+
+        for (int i = 0; i < index; i++)
+        {
+            current = current->next;
+        }
+
+        return current->data;
+    }
+    const T &getAt(int index) const
+    {
+        if (index < 0 || index >= size)
+            throw out_of_range("Index out of range");
 
         Node *current = head;
 

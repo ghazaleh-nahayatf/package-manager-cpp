@@ -18,4 +18,5 @@ public:
     bool containsPackage(const std::string &name) const;
     bool removePackage(const std::string &name);
     int getPackageCount() const;
+    InstalledPackage *getPackageAt(int index) const;
 };

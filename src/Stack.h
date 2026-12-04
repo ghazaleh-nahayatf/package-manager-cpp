@@ -12,7 +12,7 @@ public:
     {
         return lists.getFirst();
     }
-    void push(value)
+    void push(const T &value)
     {
         lists.addFirst(value);
     }

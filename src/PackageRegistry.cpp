@@ -42,3 +42,11 @@ bool PackageRegistry::containsPackage(const std::string &name) const
 {
     return findPackage(name) != nullptr;
 }
+PackageDefinition *PackageRegistry::getPackageAt(int index) const
+{
+    return packages.getAt(index);
+}
+int PackageRegistry::getPackageCount() const
+{
+    return packages.getSize();
+}

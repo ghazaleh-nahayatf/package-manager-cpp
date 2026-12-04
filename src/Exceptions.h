@@ -46,3 +46,12 @@ public:
     {
     }
 };
+
+class PackageNotDirectlyInstalledException : public PackageManagerException
+{
+public:
+    PackageNotDirectlyInstalledException(const std::string &name)
+        : PackageManagerException("Package is not directly installed: " + name)
+    {
+    }
+};
