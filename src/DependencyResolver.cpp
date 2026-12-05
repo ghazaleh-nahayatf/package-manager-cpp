@@ -87,6 +87,7 @@ void DependencyResolver::dfs(
     info->visiting = true;
 
     PackageDefinition *package = registry.findPackage(packageName);
+
     for (int i = 0; i < package->getDependencyCount(); i++)
     {
         string dependency = package->getDependency(i);

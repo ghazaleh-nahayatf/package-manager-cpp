@@ -1,6 +1,6 @@
-#C++ Package Manager
+# C++ Package Manager
 
-##Introduction
+## Introduction
 
 This project is a command line package manager implemented in C++.
 
@@ -8,7 +8,7 @@ User can install , remove packages ,view instlled packages and show their comman
 
 This project uses three data structures, linked lists , queues and stacks.
 
-##Features
+## Features
 
 - Package Installation: Install packages along with their required dependencies.
 - Package Removal: Remove directly installed packages and their unnecessary dependencies.
@@ -20,7 +20,7 @@ This project uses three data structures, linked lists , queues and stacks.
 - Command History: Store and display previously executed commands.
 - Confirmation Before Changes: Ask the user for confirmation before installing or removing packages.
 
-##Custom Data Structures
+## Custom Data Structures
 
 The project uses three generic data structures implemented from scratch:
 
@@ -222,3 +222,31 @@ Let:
 | Dependency resolution                | O(P(P + E)) in the worst case with Linked List searches |
 
 The dependency resolution complexity includes the cost of searching for package and visit information using Linked Lists.
+
+## Error Handling & Test Cases
+
+### Error Handling
+
+The application handles common errors to prevent unexpected termination and maintain a consistent installation state.
+
+Handled cases include:
+
+- Package not found in the registry.
+- Missing package dependencies.
+- Circular dependencies.
+- Attempting to remove a package that is still required by another installed package.
+- Attempting to remove a package that is not directly installed.
+- Invalid commands and arguments.
+- Invalid confirmation responses.
+
+### Test Cases
+
+The following scenarios are tested:
+
+- Installing a package with multiple levels of dependencies.
+- Promoting an installed dependency to a directly installed package.
+- Reinstalling an already directly installed package.
+- Removing a package and its unnecessary dependencies.
+- Detecting circular dependencies.
+- Handling missing dependencies.
+- Cancelling an installation or removal operation without changing the installation state.
