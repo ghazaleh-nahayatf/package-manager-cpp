@@ -20,10 +20,10 @@ public:
 
     T front()
     {
-        return list.getFirst()
+        return list.getFirst();
     }
 
-    bool isEmpty() { return list.isEmpty() }
+    bool isEmpty() { return list.isEmpty(); }
 
-    int getSize() { return list.getSize() }
+    int getSize() { return list.getSize(); }
 };

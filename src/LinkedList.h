@@ -1,6 +1,5 @@
 #pragma once
 
-#include <iostream>
 #include <stdexcept>
 using namespace std;
 
@@ -32,7 +31,7 @@ public:
         size = 0;
     }
 
-    LinkedList(const LinkendList &other)
+    LinkedList(const LinkedList &other)
     {
         head = nullptr;
         tail = nullptr;
@@ -258,7 +257,4 @@ public:
     {
         clear();
     }
-
-    LinkedList(const LinkedList &) = delete;
-    LinkedList &operator=(const LinkedList &) = delete;
 };

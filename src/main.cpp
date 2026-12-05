@@ -7,6 +7,8 @@
 #include "PackageManager.h"
 #include "CommandInterface.h"
 
+using namespace std;
+
 int main()
 {
     try

@@ -52,13 +52,18 @@ void CommandInterface::processCommand(const string &command)
 
             if (manager.isDirectlyInstalled(packageName))
             {
-                cout << "Package is already directly installed.\n";
+                cout << "Package '" << packageName
+                     << "' is already directly installed.\n";
                 return;
             }
 
-            if (installPlan.isEmpty())
+            bool promoteToDirect = installPlan.isEmpty();
+
+            if (promoteToDirect)
             {
-                cout << "No new packages need to be installed.\n";
+                cout << "Package '" << packageName
+                     << "' is already installed as a dependency.\n";
+                cout << "Promote to direct installation? [y/n]: ";
             }
             else
             {
@@ -71,9 +76,9 @@ void CommandInterface::processCommand(const string &command)
                     cout << "- " << temp.front() << '\n';
                     temp.dequeue();
                 }
-            }
 
-            cout << "Do you want to continue? (y/n): ";
+                cout << "Do you want to continue? (y/n): ";
+            }
 
             string answer;
             getline(cin, answer);
@@ -81,7 +86,11 @@ void CommandInterface::processCommand(const string &command)
             if (answer == "y" || answer == "Y")
             {
                 manager.confirmInstall(installPlan, packageName);
-                cout << "Installation completed successfully!\n";
+
+                if (promoteToDirect)
+                    cout << "Package promoted to direct installation successfully!\n";
+                else
+                    cout << "Installation completed successfully!\n";
             }
             else if (answer == "n" || answer == "N")
             {
@@ -206,7 +215,7 @@ void CommandInterface::processCommand(const string &command)
         cout << "list\n";
         cout << "history\n";
         cout << "help\n";
-        cout << "exit\n";
+        cout << "exit or quit\n";
 
         return;
     }

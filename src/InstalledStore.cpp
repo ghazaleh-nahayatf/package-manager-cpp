@@ -71,3 +71,7 @@ int InstalledStore::getPackageCount() const
 {
     return packages.getSize();
 }
+InstalledPackage *InstalledStore::getPackageAt(int index) const
+{
+    return packages.getAt(index);
+}

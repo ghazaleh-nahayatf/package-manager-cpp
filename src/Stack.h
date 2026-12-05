@@ -8,7 +8,7 @@ private:
     LinkedList<T> lists;
 
 public:
-    T getTop()
+    T getTop() const
     {
         return lists.getFirst();
     }
@@ -20,11 +20,11 @@ public:
     {
         return lists.removeFirst();
     }
-    bool isEmpty()
+    bool isEmpty() const
     {
         return lists.isEmpty();
     }
-    int getSize()
+    int getSize() const
     {
         return lists.getSize();
     }
